@@ -1,0 +1,85 @@
+@model dynamic
+
+@{
+    ViewData["Title"] = "Тайлан";
+}
+
+<h2 class="mt-4">Тайлан</h2>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-3">
+        <label class="form-label">Эхлэх огноо</label>
+        <input type="date" name="startDate" value="@ViewBag.StartDate" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Дуусах огноо</label>
+        <input type="date" name="endDate" value="@ViewBag.EndDate" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Төрөл</label>
+        <select name="status" class="form-select">
+            <option value="All" selected="@(ViewBag.Status == "All")">Бүгд</option>
+            <option value="Revenue" selected="@(ViewBag.Status == "Revenue")">Орлого</option>
+            <option value="Expense" selected="@(ViewBag.Status == "Expense")">Зарлага</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Шүүх</button>
+    </div>
+</form>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-3">
+        <div class="card border-primary">
+            <div class="card-body">
+                <h5>Нийт орлого</h5>
+                <h3>@Model.TotalRevenue.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-danger">
+            <div class="card-body">
+                <h5>Нийт зарлага</h5>
+                <h3>@Model.TotalExpense.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-success">
+            <div class="card-body">
+                <h5>Цэвэр ашиг</h5>
+                <h3>@Model.Net.ToString("N2")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-warning">
+            <div class="card-body">
+                <h5>Идэвхтэй гэрээ</h5>
+                <h3>@Model.OpenContracts</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h4>Үндсэн үзүүлэлт</h4>
+                <p><strong>Жолооч:</strong> @Model.Drivers</p>
+                <p><strong>Машин:</strong> @Model.Vehicles</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h4>Сарын тайлан</h4>
+                <p>Орлого - зарлага = цэвэр ашиг</p>
+                <p><strong>Тооцоолол:</strong> @Model.TotalRevenue.ToString("N2") - @Model.TotalExpense.ToString("N2") = @Model.Net.ToString("N2")</p>
+            </div>
+        </div>
+    </div>
+</div>

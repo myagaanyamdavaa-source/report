@@ -1,0 +1,38 @@
+@model TransportSystemMVP.Models.Vehicle
+
+@{
+    ViewData["Title"] = "Тээврийн хэрэгсэл бүртгэх";
+    var offices = ViewBag.OfficeId as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+}
+
+<h2 class="mt-4">Тээврийн хэрэгсэл</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="PlateNo" class="form-label">Улсын дугаар</label>
+        <input asp-for="PlateNo" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Type" class="form-label">Төрөл</label>
+        <input asp-for="Type" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Model" class="form-label">Модель</label>
+        <input asp-for="Model" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Capacity" class="form-label">Хүчин чадал</label>
+        <input asp-for="Capacity" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="OfficeId" class="form-label">Байгууллага</label>
+        <select asp-for="OfficeId" asp-items="offices" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label">Төлөв</label>
+        <input asp-for="Status" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Хадгалах</button>
+    <a asp-action="Index" class="btn btn-secondary">Буцах</a>
+</form>

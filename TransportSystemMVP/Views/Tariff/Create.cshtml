@@ -1,0 +1,45 @@
+@model TransportSystemMVP.Models.Tariff
+
+@{
+    ViewData["Title"] = "Тариф бүртгэх";
+}
+
+<h2 class="mt-4">Тариф</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label">Код</label>
+        <input asp-for="Code" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Нэр</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="UnitPrice" class="form-label">Нэгж үнэ</label>
+        <input asp-for="UnitPrice" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="FuelSurcharge" class="form-label">Шатахуун нэмэлт</label>
+        <input asp-for="FuelSurcharge" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="PenaltyRate" class="form-label">Штраф/зөрчил</label>
+        <input asp-for="PenaltyRate" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="EffectiveFrom" class="form-label">Эхлэх огноо</label>
+        <input asp-for="EffectiveFrom" type="date" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="EffectiveTo" class="form-label">Дуусах огноо</label>
+        <input asp-for="EffectiveTo" type="date" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label">Төлөв</label>
+        <input asp-for="Status" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Хадгалах</button>
+    <a asp-action="Index" class="btn btn-secondary">Буцах</a>
+</form>

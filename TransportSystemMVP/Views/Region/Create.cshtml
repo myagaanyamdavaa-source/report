@@ -1,0 +1,20 @@
+@model TransportSystemMVP.Models.Region
+
+@{
+    ViewData["Title"] = "Бүс бүртгэх";
+}
+
+<h2 class="mt-4">Бүс</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Нэр</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Code" class="form-label">Код</label>
+        <input asp-for="Code" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Хадгалах</button>
+    <a asp-action="Index" class="btn btn-secondary">Буцах</a>
+</form>

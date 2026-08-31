@@ -1,0 +1,67 @@
+@model TransportSystemMVP.Models.ExpenseEntry
+
+@{
+    ViewData["Title"] = "Зарлагын баримт бүртгэх";
+    var contracts = ViewBag.ContractId as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+}
+
+<div class="card shadow-sm border-0 mt-4">
+    <div class="card-header bg-danger text-white py-3">
+        <h3 class="mb-0 text-center">ЗАРЛАГЫН БҮРТГЭЛ</h3>
+    </div>
+    <div class="card-body p-4">
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-warning">
+                @Html.ValidationSummary(false)
+            </div>
+        }
+
+        <form asp-action="Create" method="post">
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label asp-for="ContractId" class="form-label fw-semibold">Гэрээ</label>
+                    <select asp-for="ContractId" asp-items="contracts" class="form-select"></select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="EntryDate" class="form-label fw-semibold">Огноо</label>
+                    <input asp-for="EntryDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Type" class="form-label fw-semibold">Төрөл</label>
+                    <select asp-for="Type" class="form-select">
+                        <option value="Fuel">Түлш</option>
+                        <option value="Driver">Жолооч</option>
+                        <option value="Vehicle">Машин</option>
+                        <option value="Customs">Гааль/Худалдаа</option>
+                        <option value="Other">Бусад</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label asp-for="Amount" class="form-label fw-semibold">Дүн</label>
+                    <input asp-for="Amount" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Description" class="form-label fw-semibold">Тайлбар</label>
+                    <input asp-for="Description" class="form-control" placeholder="Жишээ: Тээвэр, түлш, ажилчдын цалин, гааль" />
+                </div>
+            </div>
+
+            <div class="card bg-light border-0 mb-4">
+                <div class="card-body">
+                    <h5 class="mb-3">Copy / Paste Excel маягтаар олон мөр нэмэх</h5>
+                    <textarea name="bulkRows" rows="8" class="form-control" placeholder="ContractNo | Type | Amount | EntryDate | Description&#10;CT-001 | Fuel | 125000 | 2026-08-30 | Түлшний зардал&#10;CT-002 | Driver | 180000 | 2026-08-30 | Жолоочийн урамшуулал"></textarea>
+                    <small class="text-muted">Формат: Гэрээний дугаар | Төрөл | Дүн | Огноо | Тайлбар</small>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">Буцах</a>
+                <button type="submit" class="btn btn-danger px-4">Хадгалах</button>
+            </div>
+        </form>
+    </div>
+</div>

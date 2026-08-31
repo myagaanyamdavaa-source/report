@@ -1,0 +1,46 @@
+@model TransportSystemMVP.Models.Invoice
+
+@{
+    ViewData["Title"] = "Нэхэмжлэх бүртгэх";
+    var contracts = ViewBag.ContractId as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+}
+
+<h2 class="mt-4">Нэхэмжлэх</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="InvoiceNo" class="form-label">Нэхэмжлэх №</label>
+        <input asp-for="InvoiceNo" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="ContractId" class="form-label">Гэрээ</label>
+        <select asp-for="ContractId" asp-items="contracts" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label">Дүн</label>
+        <input asp-for="Amount" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Vat" class="form-label">НӨАТ</label>
+        <input asp-for="Vat" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="IssueDate" class="form-label">Бүртгэсэн огноо</label>
+        <input asp-for="IssueDate" type="date" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="DueDate" class="form-label">Төлбөрийн эцсийн огноо</label>
+        <input asp-for="DueDate" type="date" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="PaymentStatus" class="form-label">Төлбөрийн төлөв</label>
+        <input asp-for="PaymentStatus" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label">Тэмдэглэл</label>
+        <textarea asp-for="Notes" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Хадгалах</button>
+    <a asp-action="Index" class="btn btn-secondary">Буцах</a>
+</form>

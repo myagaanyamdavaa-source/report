@@ -1,0 +1,37 @@
+@model IEnumerable<TransportSystemMVP.Models.Tariff>
+
+@{
+    ViewData["Title"] = "Тариф";
+}
+
+<h2 class="mt-4">Тариф</h2>
+<a class="btn btn-primary mb-3" asp-action="Create">Нэмэх</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Код</th>
+            <th>Нэр</th>
+            <th>Нэгж үнэ</th>
+            <th>Шатахуун нэмэлт</th>
+            <th>Төлөв</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Code</td>
+                <td>@item.Name</td>
+                <td>@item.UnitPrice</td>
+                <td>@item.FuelSurcharge</td>
+                <td>@item.Status</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Засах</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Устгах</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

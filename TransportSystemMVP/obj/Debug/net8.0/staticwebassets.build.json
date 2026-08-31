@@ -1,0 +1,19 @@
+{
+  "Version": 1,
+  "Hash": "VaLjtkGsffHl9Xie5mUIP1cQkgxwyfUEso32Ot9iGMQ=",
+  "Source": "TransportSystemMVP",
+  "BasePath": "_content/TransportSystemMVP",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "TransportSystemMVP\\wwwroot",
+      "Source": "TransportSystemMVP",
+      "ContentRoot": "C:\\Users\\myagmarsuren.n\\OneDrive - monos\\Тайлангууд\\AI хичээл\\report\\TransportSystemMVP\\wwwroot\\",
+      "BasePath": "_content/TransportSystemMVP",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": []
+}

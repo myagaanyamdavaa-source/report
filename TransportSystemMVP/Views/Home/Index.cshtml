@@ -1,0 +1,65 @@
+@model dynamic
+
+@{
+    ViewData["Title"] = "Хяналтын самбар";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Хяналтын самбар</h2>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-uppercase small opacity-75">Байгууллага</div>
+                    <h3 class="mt-2 mb-0">@Model.Offices</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-uppercase small opacity-75">Жолооч</div>
+                    <h3 class="mt-2 mb-0">@Model.Drivers</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-dark shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-uppercase small opacity-75">Машин</div>
+                    <h3 class="mt-2 mb-0">@Model.Vehicles</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white shadow-sm border-0">
+                <div class="card-body">
+                    <div class="text-uppercase small opacity-75">Гэрээ</div>
+                    <h3 class="mt-2 mb-0">@Model.Contracts</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4 g-3">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h4 class="mb-3">Орлого</h4>
+                    <h3 class="mb-0">@Model.Revenue.ToString("N2")</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h4 class="mb-3">Зарлага</h4>
+                    <h3 class="mb-0">@Model.Expense.ToString("N2")</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+@model TransportSystemMVP.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = Model.Id > 0 ? "Хэрэглэгчийн мэдээлэл засах" : "Хэрэглэгч бүртгэх";
+    var isEdit = Model.Id > 0;
+}
+
+<h2 class="mt-4">@ViewData["Title"]</h2>
+
+<form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@(isEdit ? Model.Id : null)" method="post">
+    @if (isEdit)
+    {
+        <input type="hidden" asp-for="Id" />
+    }
+
+    <div class="mb-3">
+        <label asp-for="UserName" class="form-label">Нэвтрэх нэр</label>
+        <input asp-for="UserName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label">Бүрэн нэр</label>
+        <input asp-for="FullName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">@(isEdit ? "Шинэ нууц үг (заавал биш)" : "Нууц үг")</label>
+        <input type="password" name="password" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Role" class="form-label">Эрх</label>
+        <select asp-for="Role" class="form-select">
+            <option value="Admin">Admin</option>
+            <option value="Manager">Manager</option>
+            <option value="Operator">Operator</option>
+        </select>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label asp-for="IsActive" class="form-check-label">Идэвхтэй</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Хадгалах</button>
+    <a asp-action="Index" class="btn btn-secondary">Буцах</a>
+</form>
